@@ -127,7 +127,7 @@ All cross-BDC mark dispersion comparisons are anchored strictly to the **38 cale
 | `workflows/EXCEL_POWER_QUERY_GUIDE.md` | 5-minute Excel analyst setup guide, field dictionary, and 50 req/mo free-tier request budget |
 | `workflows/python_sec_sox_auditor_screener.py` | Paginated stdlib Python CLI cross-referencing `/v1/sec/sox-weaknesses` + `/v1/sec/refi-wall` with `--offline-fixture` verification |
 | `workflows/fixtures/expected_totals_fixture.json` | Machine-verified universe totals and public-sample API envelopes for zero-API-call script validation |
-| `kaggle-dataset-metadata.json` | Kaggle dataset metadata (rename to `dataset-metadata.json` before `kaggle datasets create`) |
+| `kaggle-dataset-metadata.json` | Live Kaggle dataset metadata ([Kaggle mirror](https://www.kaggle.com/datasets/rounak2604/us-bdc-private-credit-mark-dispersion-q3-2026)) |
 
 ---
 

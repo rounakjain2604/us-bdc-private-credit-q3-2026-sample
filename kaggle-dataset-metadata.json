@@ -1,0 +1,125 @@
+{
+  "title": "US BDC Private Credit Mark Dispersion Q3 2026",
+  "subtitle": "25 borrower/seniority groupings that US BDCs mark far apart, from SEC 10-Q XBRL filings",
+  "id": "rounak2604/us-bdc-private-credit-mark-dispersion-q3-2026",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ],
+  "keywords": [
+    "finance",
+    "business",
+    "banking",
+    "investing",
+    "economics",
+    "tabular"
+  ],
+  "description": "# US BDC Private Credit Mark Dispersion: Q3 2026 Sample\n\nThe same borrower/seniority grouping, on the same 30 September 2026 reporting date, carried at very different fair values by different US Business Development Companies (BDCs).\n\nThis free sample holds the 25 widest cross-BDC mark disagreements among borrowers with $10M or more of tracked fair value, including ATX Networks, PathGroup, Pluralsight, LogRhythm, and Kaseya.\n\n**Source:** SEC EDGAR Q3 2026 10-Q XBRL Schedules of Investments across 40 US BDCs (18,804 debt positions, $285.3B reported tracked debt fair value, $15.62B marked <85c, 560 same-date cross-BDC disputed pairs [172 >= 500 bps] in the full index).\n\n**Full dataset and API:** https://stavice.com/research/bdc-private-credit/ and https://rapidapi.com/RounakJain--hBPXSL_f/api/stavice-private-credit-bdc-and-sec-covenants-api\n\n**Code:** a standard-library Python quickstart for the RapidAPI endpoints lives alongside the CSV in the companion GitHub repository.\n\n## License (Other)\n\nFree for internal analysis and for citation with attribution to \"Stavice (stavice.com), Q3 2026 BDC Private Credit Index\". No redistribution or resale of the data beyond this dataset page. **No use as training, fine-tuning or evaluation data for AI or machine-learning models.**\n\n## Disclaimer\n\nEmpirical research on public SEC filings. Not investment advice, a credit rating, a valuation opinion or a recommendation to buy or sell any security. Marks reflect each BDC's own reported fair value at 30 September 2026.",
+  "isPrivate": false,
+  "resources": [
+    {
+      "path": "sample_25_disputed_bdc_loans.csv",
+      "description": "25 widest cross-BDC fair-value mark disagreements, Q3 2026 (>= $10M tracked FV)",
+      "schema": {
+        "fields": [
+          {
+            "name": "rank",
+            "description": "1 = widest cross-BDC mark disagreement in the sample",
+            "type": "integer"
+          },
+          {
+            "name": "borrower",
+            "description": "Canonical borrower name normalised across BDC filings",
+            "type": "string"
+          },
+          {
+            "name": "sector",
+            "description": "Stavice 12-sector classification",
+            "type": "string"
+          },
+          {
+            "name": "seniority_tier",
+            "description": "Facility seniority tier (1L Senior Secured, 2L Senior Secured, Preferred / Hybrid Debt, etc.)",
+            "type": "string"
+          },
+          {
+            "name": "bdc_count",
+            "description": "Number of BDCs holding this borrower in this tier on 2026-09-30",
+            "type": "integer"
+          },
+          {
+            "name": "tracked_fv_usd_m",
+            "description": "Combined reported fair value across holding BDCs, USD millions",
+            "type": "number"
+          },
+          {
+            "name": "high_mark_pct",
+            "description": "Highest reported mark (sum FV / sum amortized cost, %)",
+            "type": "number"
+          },
+          {
+            "name": "high_mark_bdc",
+            "description": "Ticker of the BDC reporting the highest mark",
+            "type": "string"
+          },
+          {
+            "name": "high_mark_accession",
+            "description": "SEC EDGAR accession number for the high-mark BDC Q3 2026 filing",
+            "type": "string"
+          },
+          {
+            "name": "high_mark_edgar_url",
+            "description": "Direct sec.gov Archives URL for the high-mark BDC filing",
+            "type": "string"
+          },
+          {
+            "name": "low_mark_pct",
+            "description": "Lowest reported mark (sum FV / sum amortized cost, %)",
+            "type": "number"
+          },
+          {
+            "name": "low_mark_bdc",
+            "description": "Ticker of the BDC reporting the lowest mark",
+            "type": "string"
+          },
+          {
+            "name": "low_mark_accession",
+            "description": "SEC EDGAR accession number for the low-mark BDC Q3 2026 filing",
+            "type": "string"
+          },
+          {
+            "name": "low_mark_edgar_url",
+            "description": "Direct sec.gov Archives URL for the low-mark BDC filing",
+            "type": "string"
+          },
+          {
+            "name": "mark_spread_bps",
+            "description": "Highest mark minus lowest mark, basis points",
+            "type": "integer"
+          },
+          {
+            "name": "all_bdc_marks",
+            "description": "Every holding BDC and its reported mark on 2026-09-30",
+            "type": "string"
+          },
+          {
+            "name": "as_of_date",
+            "description": "Common SEC filing reporting date (2026-09-30)",
+            "type": "datetime"
+          },
+          {
+            "name": "source",
+            "description": "Filing type and universe scope",
+            "type": "string"
+          },
+          {
+            "name": "license",
+            "description": "Short non-AI-training license notice",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ]
+}
