@@ -1,0 +1,336 @@
+{
+  "info": {
+    "name": "Stavice Private Credit (BDC) & SEC Covenants API",
+    "description": "Query Q3 2026 US BDC cross-lender fair-value mark dispersion (560 strictly 2026-09-30 same-date pairs >=100 bps, 172 >=500 bps across 18,804 loans / $285.3B FV) and SEC-985 FASB DISE (ASU 2024-03) / IFRS 18, debt maturity wall, and Item 9A SOX 404 Material Weakness disclosures.\n\nSet collection variable `RAPIDAPI_KEY` from your free RapidAPI subscription (50 req/mo Basic plan, $0/mo): https://rapidapi.com/RounakJain--hBPXSL_f/api/stavice-private-credit-bdc-and-sec-covenants-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "RAPIDAPI_KEY",
+      "value": "REPLACE_WITH_YOUR_RAPIDAPI_KEY",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Universe Counts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "x-rapidapi-host",
+            "value": "stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com/v1/health",
+          "protocol": "https",
+          "host": [
+            "stavice-private-credit-bdc-and-sec-covenants-api",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "health"
+          ],
+          "query": []
+        },
+        "description": "Service status, dataset version (2026-Q3-v1.0), and universe totals."
+      },
+      "response": []
+    },
+    {
+      "name": "2. BDC Q3 2026 Sector & Tier Benchmarks",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "x-rapidapi-host",
+            "value": "stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com/v1/bdc/benchmarks",
+          "protocol": "https",
+          "host": [
+            "stavice-private-credit-bdc-and-sec-covenants-api",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "bdc",
+            "benchmarks"
+          ],
+          "query": []
+        },
+        "description": "Aggregate spreads, yields, PIK share, and <85c marks by sector, seniority tier, and BDC."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Cross-BDC Mark Dispersion (>=500 bps)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "x-rapidapi-host",
+            "value": "stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com/v1/bdc/dispersion?min_spread_bps=500&limit=25&offset=0",
+          "protocol": "https",
+          "host": [
+            "stavice-private-credit-bdc-and-sec-covenants-api",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "bdc",
+            "dispersion"
+          ],
+          "query": [
+            {
+              "key": "min_spread_bps",
+              "value": "500"
+            },
+            {
+              "key": "limit",
+              "value": "25"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        },
+        "description": "Same-date 2026-09-30 cross-BDC valuation disagreements sorted by spread_bps descending."
+      },
+      "response": []
+    },
+    {
+      "name": "4. BDC Loan Tape \u2014 Software Sector (OBDC)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "x-rapidapi-host",
+            "value": "stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com/v1/bdc/loans?bdc=OBDC&sector=Software&limit=50&offset=0",
+          "protocol": "https",
+          "host": [
+            "stavice-private-credit-bdc-and-sec-covenants-api",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "bdc",
+            "loans"
+          ],
+          "query": [
+            {
+              "key": "bdc",
+              "value": "OBDC"
+            },
+            {
+              "key": "sector",
+              "value": "Software"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        },
+        "description": "Search all 18,804 Q3 2026 BDC private credit loans by BDC, borrower, sector, tier, maturity, or PIK."
+      },
+      "response": []
+    },
+    {
+      "name": "5. SEC-985 Filers \u2014 Evaluating 2027 DISE",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "x-rapidapi-host",
+            "value": "stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com/v1/sec/filers?regime=US_GAAP&dise_status=Evaluating&limit=25&offset=0",
+          "protocol": "https",
+          "host": [
+            "stavice-private-credit-bdc-and-sec-covenants-api",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "sec",
+            "filers"
+          ],
+          "query": [
+            {
+              "key": "regime",
+              "value": "US_GAAP"
+            },
+            {
+              "key": "dise_status",
+              "value": "Evaluating"
+            },
+            {
+              "key": "limit",
+              "value": "25"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        },
+        "description": "Query 985 public filers (900 US + 85 IFRS 20-F) on 2027 DISE / IFRS 18 readiness, leverage covenants, and auditor."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Active SOX 404 Material Weaknesses (39 Filers)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "x-rapidapi-host",
+            "value": "stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com/v1/sec/sox-weaknesses?limit=50&offset=0",
+          "protocol": "https",
+          "host": [
+            "stavice-private-credit-bdc-and-sec-covenants-api",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "sec",
+            "sox-weaknesses"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "50"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        },
+        "description": "All 39 active Item 9A SOX 404 Material Weaknesses with PCAOB audit firm tags and SEC EDGAR URLs."
+      },
+      "response": []
+    },
+    {
+      "name": "7. Corporate Debt Maturity Wall (2026-2028)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "x-rapidapi-host",
+            "value": "stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com/v1/sec/refi-wall?max_year=2028&limit=50&offset=0",
+          "protocol": "https",
+          "host": [
+            "stavice-private-credit-bdc-and-sec-covenants-api",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "sec",
+            "refi-wall"
+          ],
+          "query": [
+            {
+              "key": "max_year",
+              "value": "2028"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        },
+        "description": "476 public filers facing earliest stated debt maturities in 2026-2028 (488 <=2028)."
+      },
+      "response": []
+    }
+  ]
+}

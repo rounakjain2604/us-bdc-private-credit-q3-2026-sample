@@ -1,10 +1,30 @@
 # Stavice Private Credit (BDC) & SEC Covenants Starter Kit (Q3 2026)
 
-The same borrower/seniority grouping, on the same **30 September 2026** reporting date — and US Business Development Companies (BDCs) still carry it at very different fair values. This starter kit bundles a free 25-row sample of the widest cross-BDC mark disagreements, a standard-library Python quickstart, and **two plug-and-play institutional desk workflows** for the live Stavice API on RapidAPI.
+The same borrower/seniority grouping, on the same **30 September 2026** reporting date — and US Business Development Companies (BDCs) still carry it at very different fair values.
 
-- **BDC Private Credit Universe:** `18,804` debt positions, `$285.3B` fair value (`$15.62B` marked `<85¢`), `8,266` canonical borrowers, `40` US BDCs (public and non-traded), `560` strictly same-date (`2026-09-30`) cross-BDC disputed pairs (`>= 100 bps`), `172` diverging by `>= 500 bps`
-- **SEC Covenants, 2027 DISE / IFRS 18 & SOX 404 Universe:** `985` public filers (`900` US mid-caps + `85` IFRS `20-F` filers), `981` CPA audit-firm & PCAOB ID tags, `39` active Item 9A SOX 404 Material Weaknesses, `476` issuers maturing `2026–2028` (`488` `<= 2028` including `12` `2024–2025` facilities; `16` Dual-Trigger overlaps)
-- **Source:** Public SEC EDGAR Q3 2026 `10-Q` XBRL Schedules of Investments & FY2025/2026 `10-K`/`20-F`/`10-Q` filings. Every figure traces back to a public SEC filing.
+## Why Not Just Download Free SEC DERA `soi.tsv` or Run `edgartools`?
+
+The SEC's DERA already publishes raw monthly BDC Schedules of Investments (`soi.tsv`), and open-source parsers like `edgartools` fetch individual filings cleanly. That raw layer is free — and **it does not give you cross-BDC mark dispersion**:
+
+| Problem in Raw `soi.tsv` / Per-Filing Parsers | What This Dataset & API Solves |
+|---|---|
+| Same borrower spelled 3–5 ways across BDCs (`"Plasma Buyer, LLC"` vs `"PathGroup"`) | Canonicalized `(borrower, seniority_tier)` matching across all 40 US BDCs |
+| Mixed reporting dates (`MRCC` `2025-12-31`, `SAR` `2026-08-31`) create fake spreads | **Strictly same-date `2026-09-30`** (`38` aligned BDCs; `MRCC`/`SAR` excluded from pairs) |
+| Warrants, common equity, subtotals & tiny-cost revolvers pollute FV/Cost ratios | Filtered debt-only positions with `sum(FV) / sum(Cost)` aggregated per BDC & `<= 130%` guard |
+| Manual cross-checking requires opening 2–8 separate 10-Q/10-K filings | **Exact SEC EDGAR accession numbers & clickable `sec.gov` URLs** on both high-mark & low-mark legs |
+
+**Headline Q3 2026 Same-Date (`2026-09-30`) Dispersion Distribution (`560` pairs `>= 100 bps` · `172` pairs `>= 500 bps`):**
+- `100–249 bps`: **255** pairs (`45.5%`)
+- `250–499 bps`: **133** pairs (`23.8%`)
+- `500–999 bps`: **83** pairs (`14.8%`)
+- `1,000–2,499 bps`: **60** pairs (`10.7%`)
+- `2,500+ bps`: **29** pairs (`5.2%`)
+
+This starter kit bundles the **free 25-row sample CSV** (now with direct `high_mark_accession` / `low_mark_accession` & `sec.gov` URLs on every row), a zero-dependency verification script (`verify_sample_dispersion.py`), a reproducible Jupyter notebook (`bdc_dispersion_repro.ipynb`), and **two plug-and-play institutional desk workflows** for the live Stavice API on RapidAPI.
+
+- **BDC Private Credit Universe:** `560` strictly same-date (`2026-09-30`) cross-BDC disputed pairs (`>= 100 bps`; `172 >= 500 bps`), spanning `18,804` debt positions (`$285.3B` fair value; `$15.62B` marked `<85¢`; `8,266` canonical borrowers across `40` US BDCs)
+- **SEC Covenants, 2027 DISE / IFRS 18 & SOX 404 Universe:** `985` public filers (`900` US mid-caps + `85` IFRS `20-F` filers — `73.4%` still disclosing they are evaluating ahead of the first in-scope fiscal year starting `1 Jan 2027`), `981` CPA audit-firm & PCAOB ID tags, `39` active Item 9A SOX 404 Material Weaknesses, `476` issuers maturing `2026–2028` (`351` still evaluating DISE/IFRS 18; `15` Dual-Trigger MW + `2026–2028` maturity)
+- **Source:** Public SEC EDGAR Q3 2026 `10-Q`/`10-K` XBRL Schedules of Investments & FY2025/2026 `10-K`/`20-F`/`10-Q` filings. Every figure traces back to a public SEC filing.
 
 **Live RapidAPI Hub:** https://rapidapi.com/RounakJain--hBPXSL_f/api/stavice-private-credit-bdc-and-sec-covenants-api  
 **RapidAPI Host Header:** `stavice-private-credit-bdc-and-sec-covenants-api.p.rapidapi.com`  
@@ -99,7 +119,9 @@ All cross-BDC mark dispersion comparisons are anchored strictly to the **38 cale
 
 | File | Description |
 |---|---|
-| `sample_25_disputed_bdc_loans.csv` | Free 25-row sample (`>= $10M` tracked FV), 15 columns, UTF-8 CSV |
+| `sample_25_disputed_bdc_loans.csv` | Free 25-row sample (`>= $10M` tracked FV), 19 columns including direct `high_mark_accession` / `low_mark_accession` & `sec.gov` URLs, UTF-8 CSV |
+| `verify_sample_dispersion.py` | Zero-dependency Python verifier: recomputes all 25 spreads (`round((high - low) * 100)`), checks `0` mismatches, and prints clickable SEC EDGAR URLs |
+| `bdc_dispersion_repro.ipynb` | Reproducible Jupyter / Kaggle notebook recomputing the 25-row dispersion table, sector summary, and EDGAR verification links |
 | `quickstart_rapidapi.py` | Python 3.8+ stdlib quickstart (prints sample offline, or queries `/v1/bdc/dispersion`, `/v1/bdc/loans`, `/v1/sec/sox-weaknesses` when `RAPIDAPI_KEY` is set) |
 | `workflows/excel_power_query_bdc_lender_exposure.m` | Copy-paste Power Query M script joining `/v1/bdc/loans` + `/v1/bdc/dispersion` into typed Excel columns |
 | `workflows/EXCEL_POWER_QUERY_GUIDE.md` | 5-minute Excel analyst setup guide, field dictionary, and 50 req/mo free-tier request budget |
